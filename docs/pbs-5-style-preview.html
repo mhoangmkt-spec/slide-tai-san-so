@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PBS - 5 Style Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pbs-navy: #002F6C;
+      --pbs-blue: #00A3E1;
+      --pbs-cyan: #7DDCFF;
+      --pbs-orange: #FF8D00;
+      --pbs-yellow: #FFE916;
+      --pbs-green: #00755E;
+      --pbs-ink: #0E1726;
+      --pbs-dark: #07142E;
+      --pbs-dark-2: #0E2248;
+      --pbs-dark-3: #122C58;
+      --pbs-surface: #FFFFFF;
+      --pbs-surface-soft: #F4F8FC;
+      --pbs-line: rgba(255, 255, 255, 0.12);
+      --pbs-line-light: #D9E2EC;
+      --pbs-text: #111827;
+      --pbs-text-soft: #607086;
+      --pbs-text-on-dark: rgba(255, 255, 255, 0.92);
+      --pbs-text-on-dark-soft: rgba(255, 255, 255, 0.70);
+      --shadow-soft: 0 18px 60px rgba(11, 20, 42, 0.12);
+      --shadow-glow: 0 18px 60px rgba(0, 163, 225, 0.18);
+      --radius-lg: 22px;
+      --radius-xl: 30px;
+      --container: 1220px;
+      --font: "Be Vietnam Pro", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: #06101f;
+      color: var(--pbs-text);
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .page-shell {
+      background:
+        radial-gradient(circle at top right, rgba(0, 163, 225, 0.12), transparent 18%),
+        linear-gradient(180deg, #050d1b 0%, #081528 100%);
+      min-height: 100vh;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 50; backdrop-filter: blur(20px);
+      background: rgba(5, 13, 27, 0.82); border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .topbar-inner {
+      width: min(calc(100% - 28px), var(--container)); margin: 0 auto; padding: 14px 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand {
+      color: #fff; font-size: 13px; font-weight: 800; letter-spacing: 0.12em;
+      text-transform: uppercase; white-space: nowrap;
+    }
+    .brand span { color: var(--pbs-orange); }
+    .topnav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+    .topnav a {
+      padding: 9px 12px; border-radius: 999px; color: rgba(255,255,255,0.76);
+      border: 1px solid rgba(255,255,255,0.09); font-size: 11px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .preview-intro {
+      width: min(calc(100% - 28px), var(--container)); margin: 0 auto; padding: 54px 0 28px; color: #fff;
+    }
+    .preview-intro p {
+      max-width: 760px; margin: 12px 0 0; color: rgba(255,255,255,0.7); font-size: 17px; line-height: 1.7;
+    }
+    .preview-grid {
+      display: grid; gap: 28px; width: min(calc(100% - 28px), var(--container)); margin: 0 auto; padding: 0 0 56px;
+    }
+    .preview-card {
+      overflow: hidden; border-radius: 34px; min-height: 720px; position: relative; box-shadow: var(--shadow-soft);
+    }
+    .section-meta {
+      display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+    }
+    .section-meta::before {
+      content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: 0 0 auto;
+    }
+    .style-name {
+      margin: 18px 0 10px; font-size: clamp(34px, 4vw, 58px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 900;
+    }
+    .style-copy { margin: 0; max-width: 640px; font-size: 18px; line-height: 1.72; }
+    .stat-row { display: grid; gap: 14px; margin-top: 28px; }
+    .stat-box { border-radius: 20px; padding: 18px 20px; }
+    .stat-box strong { display: block; margin-bottom: 8px; font-size: 26px; line-height: 1; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 22px;
+      border-radius: 14px; font-size: 14px; font-weight: 800; letter-spacing: 0.04em;
+    }
+    .btn-primary { color: #fff; background: linear-gradient(135deg, #FF8D00 0%, #FFB347 100%); box-shadow: 0 14px 36px rgba(255,141,0,0.24); }
+    .btn-secondary { border: 1px solid currentColor; }
+    .visual-orb, .visual-stack, .visual-wire, .visual-column { position: absolute; pointer-events: none; }
+    .style-dark-glass {
+      color: var(--pbs-text-on-dark);
+      background:
+        radial-gradient(circle at 82% 18%, rgba(125,220,255,0.24), transparent 18%),
+        radial-gradient(circle at 18% 86%, rgba(0,47,108,0.48), transparent 24%),
+        linear-gradient(135deg, #061126 0%, #0D2D63 45%, #00A3E1 100%);
+    }
+    .style-dark-glass::before {
+      content: ""; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 40px 40px; opacity: 0.34;
+    }
+    .style-dark-glass .inner {
+      position: relative; z-index: 1; display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 40px; align-items: center; padding: 52px; min-height: 720px;
+    }
+    .style-dark-glass .section-meta { color: var(--pbs-cyan); background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); }
+    .style-dark-glass .style-copy { color: var(--pbs-text-on-dark-soft); }
+    .style-dark-glass .stat-box { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); backdrop-filter: blur(16px); }
+    .style-dark-glass .btn-secondary { color: rgba(255,255,255,0.88); }
+    .style-dark-glass .visual-stack { position: relative; z-index: 1; display: grid; gap: 16px; }
+    .style-dark-glass .glass-panel {
+      border-radius: 28px; padding: 22px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.16);
+      backdrop-filter: blur(14px); box-shadow: var(--shadow-glow);
+    }
+    .style-dark-glass .glass-panel strong { display: block; margin-bottom: 10px; font-size: 18px; }
+    .style-dark-glass .glass-panel p { margin: 0; color: rgba(255,255,255,0.74); line-height: 1.65; }
+    .style-dark-glass .visual-orb {
+      right: 40px; top: 72px; width: 190px; height: 190px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.52), rgba(125,220,255,0.18) 36%, rgba(0,163,225,0.05) 66%, transparent 72%);
+      filter: blur(2px); box-shadow: 0 0 80px rgba(125,220,255,0.3);
+    }
+    .style-editorial { color: #fff; background: linear-gradient(120deg, #0A1324 0%, #0F1F3A 48%, #17355C 100%); }
+    .style-editorial .inner {
+      display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 48px; align-items: end; min-height: 720px; padding: 56px;
+    }
+    .style-editorial .section-meta { color: var(--pbs-orange); background: rgba(255,141,0,0.08); border: 1px solid rgba(255,141,0,0.22); }
+    .style-editorial .style-name em { font-style: normal; color: var(--pbs-yellow); }
+    .style-editorial .style-copy { color: rgba(255,255,255,0.72); max-width: 520px; }
+    .style-editorial .visual-column {
+      right: 56px; top: 60px; bottom: 56px; width: 42%; border-left: 1px solid rgba(255,255,255,0.08);
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), transparent 28%), linear-gradient(180deg, rgba(0,163,225,0.14), transparent 62%);
+    }
+    .style-editorial .quote-card {
+      position: relative; padding: 26px 26px 28px; max-width: 360px; background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12); backdrop-filter: blur(8px);
+    }
+    .style-editorial .quote-card::before {
+      content: "01"; position: absolute; top: -20px; left: -4px; color: rgba(255,255,255,0.16);
+      font-size: 84px; font-weight: 900; letter-spacing: -0.05em;
+    }
+    .style-editorial .quote-card p { margin: 0; color: rgba(255,255,255,0.78); line-height: 1.7; position: relative; z-index: 1; }
+    .style-editorial .mini-proof {
+      margin-top: 26px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.12);
+      display: flex; gap: 18px; flex-wrap: wrap; color: rgba(255,255,255,0.8); font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .style-swiss { background: linear-gradient(180deg, #F7FAFD 0%, #EDF3F8 100%); color: var(--pbs-text); }
+    .style-swiss .inner { display: grid; grid-template-columns: 1fr 1fr; min-height: 720px; position: relative; }
+    .style-swiss .column { padding: 56px; position: relative; }
+    .style-swiss .column + .column { border-left: 1px solid var(--pbs-line-light); background: linear-gradient(180deg, rgba(0,163,225,0.06), transparent 44%); }
+    .style-swiss .section-meta { color: var(--pbs-navy); background: rgba(0,47,108,0.06); border: 1px solid rgba(0,47,108,0.12); }
+    .style-swiss .style-copy { color: var(--pbs-text-soft); }
+    .style-swiss .metric-grid { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .style-swiss .metric {
+      padding: 18px; border: 1px solid var(--pbs-line-light); border-radius: 18px; background: rgba(255,255,255,0.7);
+    }
+    .style-swiss .metric strong { display: block; margin-bottom: 8px; color: var(--pbs-navy); font-size: 28px; }
+    .style-swiss .wireframe { margin-top: 34px; display: grid; gap: 14px; }
+    .style-swiss .wire-box { padding: 18px; border: 1px solid var(--pbs-line-light); background: rgba(255,255,255,0.74); border-radius: 18px; }
+    .style-swiss .wire-box h3 { margin: 0 0 10px; color: var(--pbs-navy); font-size: 17px; letter-spacing: -0.02em; }
+    .style-swiss .wire-box p { margin: 0; color: var(--pbs-text-soft); line-height: 1.62; }
+    .style-light-pro {
+      background: radial-gradient(circle at top left, rgba(0,163,225,0.12), transparent 18%), linear-gradient(180deg, #FFFFFF 0%, #F4F8FC 100%);
+      color: var(--pbs-text);
+    }
+    .style-light-pro .inner {
+      display: grid; grid-template-columns: 1.04fr 0.96fr; gap: 34px; align-items: center; min-height: 720px; padding: 54px;
+    }
+    .style-light-pro .section-meta { color: var(--pbs-blue); background: rgba(0,163,225,0.08); border: 1px solid rgba(0,163,225,0.18); }
+    .style-light-pro .style-copy { color: var(--pbs-text-soft); }
+    .style-light-pro .stack-clean { display: grid; gap: 14px; margin-top: 28px; }
+    .style-light-pro .clean-card {
+      padding: 20px 22px; border-radius: 18px; background: rgba(255,255,255,0.78); border: 1px solid rgba(0,47,108,0.08); box-shadow: 0 12px 40px rgba(17,24,39,0.08);
+    }
+    .style-light-pro .clean-card strong { display: block; margin-bottom: 8px; color: var(--pbs-navy); font-size: 18px; }
+    .style-light-pro .clean-card p { margin: 0; color: var(--pbs-text-soft); line-height: 1.68; }
+    .style-light-pro .hero-visual-clean {
+      position: relative; min-height: 430px; border-radius: 28px; overflow: hidden;
+      background: linear-gradient(150deg, rgba(0,47,108,0.12), rgba(255,255,255,0.9) 42%, rgba(125,220,255,0.16) 100%);
+      border: 1px solid rgba(0,47,108,0.08); box-shadow: var(--shadow-soft);
+    }
+    .style-light-pro .hero-visual-clean::before, .style-light-pro .hero-visual-clean::after {
+      content: ""; position: absolute; border-radius: 28px;
+    }
+    .style-light-pro .hero-visual-clean::before {
+      width: 72%; height: 62%; right: -10%; top: 10%;
+      background: linear-gradient(135deg, rgba(0,47,108,0.22), rgba(0,163,225,0.10)); transform: rotate(-10deg);
+    }
+    .style-light-pro .hero-visual-clean::after {
+      width: 54%; height: 54%; left: -8%; bottom: -8%; background: radial-gradient(circle, rgba(125,220,255,0.36), transparent 68%);
+    }
+    .style-light-pro .visual-copy {
+      position: absolute; left: 28px; bottom: 28px; width: 64%; padding: 20px; border-radius: 20px;
+      background: rgba(255,255,255,0.72); backdrop-filter: blur(10px); border: 1px solid rgba(0,47,108,0.08);
+    }
+    .style-light-pro .visual-copy strong { display: block; margin-bottom: 8px; color: var(--pbs-navy); font-size: 18px; }
+    .style-light-pro .visual-copy p { margin: 0; color: var(--pbs-text-soft); line-height: 1.66; }
+    .style-bold-launch {
+      color: #fff;
+      background:
+        radial-gradient(circle at 16% 20%, rgba(255,141,0,0.18), transparent 20%),
+        radial-gradient(circle at 84% 16%, rgba(0,163,225,0.18), transparent 18%),
+        linear-gradient(135deg, #090E16 0%, #111A2B 38%, #1A2D4D 100%);
+    }
+    .style-bold-launch::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 52px 52px; opacity: 0.24;
+    }
+    .style-bold-launch .inner {
+      position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; min-height: 720px; align-items: center; padding: 56px;
+    }
+    .style-bold-launch .section-meta { color: var(--pbs-orange); background: rgba(255,141,0,0.10); border: 1px solid rgba(255,141,0,0.26); }
+    .style-bold-launch .style-name span { color: var(--pbs-yellow); }
+    .style-bold-launch .style-copy { color: rgba(255,255,255,0.74); }
+    .style-bold-launch .offer-burst {
+      border-radius: 30px; padding: 26px; background: linear-gradient(155deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,255,255,0.14); box-shadow: var(--shadow-glow);
+    }
+    .style-bold-launch .offer-burst strong { display: block; margin-bottom: 12px; font-size: 24px; line-height: 1.1; }
+    .style-bold-launch .offer-burst p { margin: 0; color: rgba(255,255,255,0.76); line-height: 1.68; }
+    .style-bold-launch .timer-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px; }
+    .style-bold-launch .timer-box {
+      padding: 18px 12px; border-radius: 18px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); text-align: center;
+    }
+    .style-bold-launch .timer-box strong { display: block; margin-bottom: 6px; font-size: 30px; color: var(--pbs-yellow); }
+    .style-bold-launch .timer-box span { color: rgba(255,255,255,0.68); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    @media (max-width: 1024px) {
+      .style-dark-glass .inner, .style-editorial .inner, .style-light-pro .inner, .style-bold-launch .inner, .style-swiss .inner { grid-template-columns: 1fr; }
+      .style-swiss .column + .column { border-left: none; border-top: 1px solid var(--pbs-line-light); }
+      .style-editorial .visual-column { display: none; }
+      .preview-card { min-height: unset; }
+    }
+    @media (max-width: 768px) {
+      .topbar-inner, .preview-intro, .preview-grid { width: min(calc(100% - 24px), var(--container)); }
+      .topbar-inner { align-items: flex-start; flex-direction: column; padding: 12px 0; }
+      .topnav { justify-content: flex-start; }
+      .preview-intro { padding: 34px 0 18px; }
+      .preview-intro p { font-size: 15px; }
+      .style-dark-glass .inner, .style-editorial .inner, .style-light-pro .inner, .style-bold-launch .inner, .style-swiss .column { padding: 26px 22px; }
+      .style-name { font-size: clamp(28px, 9vw, 40px); line-height: 1.04; }
+      .style-copy { font-size: 15px; line-height: 1.7; }
+      .cta-row { display: grid; grid-template-columns: 1fr; }
+      .btn { width: 100%; }
+      .style-swiss .metric-grid, .style-bold-launch .timer-row { grid-template-columns: 1fr; }
+      .style-light-pro .visual-copy { position: static; width: auto; margin: 22px; }
+      .style-light-pro .hero-visual-clean { min-height: 320px; }
+      .style-dark-glass .visual-orb { width: 120px; height: 120px; right: 24px; top: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">PBS <span>5 Style Preview</span></div>
+        <nav class="topnav">
+          <a href="#dark-glass">Dark Glass</a>
+          <a href="#editorial">Editorial</a>
+          <a href="#swiss">Swiss</a>
+          <a href="#light-pro">Light Pro</a>
+          <a href="#bold-launch">Bold Launch</a>
+        </nav>
+      </div>
+    </div>
+    <section class="preview-intro">
+      <div class="section-meta" style="color:#7DDCFF;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);">Art Direction</div>
+      <h1 class="style-name" style="color:#fff;margin-top:20px;">5 huong style de chot visual cho <span style="color:#FFE916;">PBS Landing System</span></h1>
+      <p>Moi style duoi day chi la 1 section duy nhat, dung de so sanh nhanh mood, typography, color rhythm, glass level, 3D level, va kha nang chuyen doi. Tat ca deu dung Be Vietnam Pro va da duoc giu trong bien an toan cho mobile.</p>
+    </section>
+    <main class="preview-grid">
+      <section class="preview-card style-dark-glass" id="dark-glass">
+        <div class="inner">
+          <div>
+            <div class="section-meta">Dark Glass System</div>
+            <h2 class="style-name">Dark hero, glass card, gradient sau, <span>3D accent co kiem soat</span></h2>
+            <p class="style-copy">Day la huong mac dinh manh nhat cho PBS neu ban muon page vua hien dai, vua co trust, vua co luc chuyen doi. Nhip mau di tu dark navy sang cyan, CTA orange giu vai tro duy nhat la diem chot.</p>
+            <div class="cta-row">
+              <a href="#light-pro" class="btn btn-primary">Dang ky ngay</a>
+              <a href="#swiss" class="btn btn-secondary">Xem framework</a>
+            </div>
+            <div class="stat-row">
+              <div class="stat-box"><strong>72h</strong> turnaround nhanh cho campaign moi neu template da chot.</div>
+              <div class="stat-box"><strong>1 layout</strong> co the clone sang workshop, webinar, lead magnet.</div>
+            </div>
+          </div>
+          <div class="visual-stack">
+            <div class="visual-orb"></div>
+            <div class="glass-panel">
+              <strong>Trust signal</strong>
+              <p>PBS trong style nay nen duoc cam nhan la co he thong, thuc chien va dang tin, khong qua gao thet.</p>
+            </div>
+            <div class="glass-panel">
+              <strong>Best use</strong>
+              <p>Hop voi landing course, webinar, workshop, va page can founder authority nhung van muon giao dien co xu huong hien dai.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="preview-card style-editorial" id="editorial">
+        <div class="visual-column"></div>
+        <div class="inner">
+          <div class="quote-card">
+            <p>Style nay khien PBS trong “dat” hon, sang hon, va founder-led hon. Day khong phai style ban hang ap sat, ma la style tao authority va chon loc khan gia.</p>
+          </div>
+          <div>
+            <div class="section-meta">Editorial Authority</div>
+            <h2 class="style-name">Founder-led, co khoang tho, co <em>nhip premium</em>, giam bot am huong “sales page nong”</h2>
+            <p class="style-copy">Neu PBS muon trong nhu mot hoc vien co vi the, co framework, va co kha nang dan dat tu duy thi day la huong rat manh. Dung cho premium program, high-ticket, hoac page can authority cao.</p>
+            <div class="mini-proof">
+              <span>Founder depth</span>
+              <span>Premium spacing</span>
+              <span>High-trust narrative</span>
+            </div>
+            <div class="cta-row">
+              <a href="#dark-glass" class="btn btn-primary">Dat lich tu van</a>
+              <a href="#bold-launch" class="btn btn-secondary">Xem launch mode</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="preview-card style-swiss" id="swiss">
+        <div class="inner">
+          <div class="column">
+            <div class="section-meta">Swiss System Tech</div>
+            <h2 class="style-name">Gon, logic, luoi chat, dung de day <span style="color:var(--pbs-blue);">framework va he thong</span></h2>
+            <p class="style-copy">Huong nay rat hop khi PBS muon nhan vao tu duy quy trinh, methodology, va su ro rang trong cach trinh bay. Cam giac business academy rat ro, rat sach, it nhieu “thiet ke de thiet ke”.</p>
+            <div class="metric-grid">
+              <div class="metric"><strong>01</strong> source of truth cho campaign structure.</div>
+              <div class="metric"><strong>04</strong> loai section co the bat/tat theo muc tieu.</div>
+              <div class="metric"><strong>08</strong> quyet dinh UI giu nhat quan cho PBS.</div>
+              <div class="metric"><strong>100%</strong> uu tien scan nhanh tren mobile.</div>
+            </div>
+          </div>
+          <div class="column">
+            <div class="wireframe">
+              <div class="wire-box">
+                <h3>Framework block</h3>
+                <p>Style nay rat hop voi page day logic: problem -> method -> structure -> outcome -> CTA.</p>
+              </div>
+              <div class="wire-box">
+                <h3>Best use</h3>
+                <p>Dung cho page “hoc vien co he thong”, page B2B hon, hoac page can trust nhanh ma khong can nhieu visual pressure.</p>
+              </div>
+              <div class="wire-box">
+                <h3>Risk</h3>
+                <p>Neu khong co gradient, anh, va accent du, style nay co the tro nen qua kho va thieu cam xuc.</p>
+              </div>
+            </div>
+            <div class="cta-row">
+              <a href="#dark-glass" class="btn btn-primary">Xem style de xuat</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="preview-card style-light-pro" id="light-pro">
+        <div class="inner">
+          <div>
+            <div class="section-meta">Light Pro Conversion</div>
+            <h2 class="style-name">Sang, sach, de doc, trust nhanh, nhung van giu accent <span style="color:var(--pbs-orange);">conversion</span></h2>
+            <p class="style-copy">Day la huong an toan nhat cho traffic lanh. Neu PBS can workshop page, lead magnet page, hoac webinar signup page can hieu ngay trong 5 giay dau, style nay rat manh.</p>
+            <div class="stack-clean">
+              <div class="clean-card">
+                <strong>Scan nhanh</strong>
+                <p>Section sang, card ro, text contrast tot giup doc tren mobile de hon.</p>
+              </div>
+              <div class="clean-card">
+                <strong>Hop traffic ads</strong>
+                <p>Khi user vao page tu ads, style nay lam giam sat thuong thi giac va tang kha nang doc tiep.</p>
+              </div>
+            </div>
+            <div class="cta-row">
+              <a href="#dark-glass" class="btn btn-primary">Nhan mau landing</a>
+              <a href="#editorial" class="btn btn-secondary">Xem premium mode</a>
+            </div>
+          </div>
+          <div class="hero-visual-clean">
+            <div class="visual-copy">
+              <strong>Recommended use</strong>
+              <p>Workshop, webinar, lead magnet, hoac page tu van can trust nhanh va readability cao.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="preview-card style-bold-launch" id="bold-launch">
+        <div class="inner">
+          <div>
+            <div class="section-meta">Bold Launch Campaign</div>
+            <h2 class="style-name">Khi can urgency, bonus, countdown, va <span>ap luc hanh dong</span> ro hon</h2>
+            <p class="style-copy">Style nay dung cho mo ban, event ngan han, bonus co deadline, hoac launch phase can dan ap luc mua/dang ky. Khong nen dung lam style mac dinh cho toan bo PBS.</p>
+            <div class="cta-row">
+              <a href="#dark-glass" class="btn btn-primary">Mo dang ky</a>
+              <a href="#light-pro" class="btn btn-secondary">Xem ban nhe hon</a>
+            </div>
+          </div>
+          <div class="offer-burst">
+            <strong>Deadline mode / campaign heat</strong>
+            <p>Neu can nhan manh “chi mo den ngay X”, “chi danh cho Y slot”, hay “bonus ket thuc luc Z”, thi huong nay rat hieu qua.</p>
+            <div class="timer-row">
+              <div class="timer-box"><strong>03</strong><span>Days</span></div>
+              <div class="timer-box"><strong>12</strong><span>Slots</span></div>
+              <div class="timer-box"><strong>02</strong><span>Bonus</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
